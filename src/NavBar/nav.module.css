@@ -67,7 +67,7 @@
   transition: transform 0.25s ease-in-out;
 }
 
-/* Subtle interactive pop on hover */
+
 .navitem:hover {
   background-color: rgba(0, 0, 0, 0.05);
   transform: translateY(-1px);
@@ -77,18 +77,18 @@
   transform: scaleX(1);
 }
 
-/* Active press effect */
+
 .navitem:active {
   transform: translateY(0);
 }
 
-/* Accessibility focus ring */
+
 .navitem:focus-visible {
   outline: 2px solid var(--nav-text);
   outline-offset: 2px;
 }
 
-/* Responsive collapse on mobile devices */
+
 @media (max-width: 768px) {
   .navbarcontainer {
     flex-direction: row;

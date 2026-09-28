@@ -1,10 +1,25 @@
+import axios from 'axios';
+import { useEffect } from 'react';
+import { useLocalStorage } from 'usehooks-ts';
 import Card from '../card';
 import useReveal, { revealStyle } from '../useReveal';
 import styles from './about.module.css';
-
 function AboutSelf() {
   const [ref, visible] = useReveal();
+  const [codeforcesRank, setCodeforcesRank] = useLocalStorage(0);
 
+  useEffect(() => {
+    // 1. Add the specific username/handle to the end of the URL
+    axios.get("https://codeforces.com/api/user.info?handles=Shreyan2752s")
+      .then(response => {
+        // 2. Access the first item in the 'result' array to get the rating
+        const userData = response.data.result[0];
+        setCodeforcesRank(userData.rating);
+      })
+      .catch(error => {
+        console.error("Error fetching Codeforces data:", error);
+      });
+  }, []);
   return (
     <>
       <section ref={ref} style={revealStyle(visible)} className={styles.aboutcontainer}>
@@ -13,7 +28,7 @@ function AboutSelf() {
         <div style={{ display: 'flex', gap: '0.75rem', flexWrap: 'wrap', marginBottom: '1.25rem' }}>
           {/* Codeforces */}
           <a href="https://codeforces.com/profile/Shreyan2752s" target="_blank" rel="noopener noreferrer" style={{ textDecoration: 'none', color: 'inherit' }}>
-            <Card text="⚔️ Codeforces" desc="Rating:371" background="#0B132B" textcolor="	#00EB9B" desccolor="#ffffff" width="auto" height="auto" />
+            <Card text="⚔️ Codeforces" desc={`Rank: ${codeforcesRank}`} background="#0B132B" textcolor="	#00EB9B" desccolor="#ffffff" width="auto" height="auto" />
           </a>
 
           {/* LeetCode */}
@@ -23,12 +38,12 @@ function AboutSelf() {
 
           {/* CodeChef */}
           <a href="https://www.codechef.com/users/shreyan2752s" target="_blank" rel="noopener noreferrer" style={{ textDecoration: 'none', color: 'inherit' }}>
-            <Card text="👨‍🍳 CodeChef" desc="Rank:Null" background="#22252A "  textcolor="#3A86FF" desccolor="#ffffff" width="auto" height="auto" />
+            <Card text="👨‍🍳 CodeChef" desc="Rank:Null" background="#22252A " textcolor="#3A86FF" desccolor="#ffffff" width="auto" height="auto" />
           </a>
 
           {/* AtCoder */}
           <a href="https://atcoder.jp/users/shreyan2752s" target="_blank" rel="noopener noreferrer" style={{ textDecoration: 'none', color: 'inherit' }}>
-            <Card text="🎯 AtCoder" desc="Rating:Null" background="#111827 "  desccolor="#ffffff" textcolor="#FFBE0B " width="auto" height="auto" />
+            <Card text="🎯 AtCoder" desc="Rating:Null" background="#111827 " desccolor="#ffffff" textcolor="#FFBE0B " width="auto" height="auto" />
           </a>
         </div>
 
@@ -73,7 +88,7 @@ function AboutSelf() {
           </div>
 
           <div className={styles.profileColumn}>
-            <img src="/Images/profile.jpg" alt="Shreyansh" className={styles.profile} />
+            <img src="/Images/s.png" alt="Shreyansh" className={styles.profile} />
             <div className={styles.infoCardSmall}>
               Scaler School of Technology
             </div>

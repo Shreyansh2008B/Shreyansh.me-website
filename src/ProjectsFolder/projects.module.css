@@ -19,7 +19,7 @@
     gap: 1.25rem;
 }
 
-/* Card Hover Animation Wrapper */
+
 .cardWrapper {
     transition: transform 150ms cubic-bezier(0.4, 0, 0.2, 1);
 }
@@ -28,14 +28,14 @@
     transform: translate(-3px, -3px);
 }
 
-/* Button Container */
+
 .buttonContainer {
     display: flex;
     justify-content: center;
     margin-top: 0.5rem;
 }
 
-/* Neubrutalist Animated Button */
+
 .viewAllBtn {
     background-color: #4ADE80;
     /* Vibrant Green */
@@ -73,5 +73,5 @@
 
 .cardLink * {
     cursor: pointer;
-    /* Ensures inner card elements register clicks */
+   
 }
