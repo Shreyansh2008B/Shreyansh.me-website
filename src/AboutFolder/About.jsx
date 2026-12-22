@@ -66,7 +66,7 @@ function AboutSelf() {
         </div>
 
         <div className={styles.profileColumn}>
-          <img src="public/Images/reze1.jpg" alt="Shreyansh" className={styles.profile} />
+          <img src="/Images/reze1.jpg" alt="Shreyansh" className={styles.profile} />
           <div className={styles.infoCardSmall}>Scaler School of Technology</div>
           <div className={styles.infoCardLarge}>
             Degree: B.Sc in Computer Science<br />
